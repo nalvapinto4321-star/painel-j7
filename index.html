@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FFH4X Interface Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="panel legacy-panel" aria-label="Painel antigo de demonstração">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <strong>FFH4X</strong>
+          <span>VISUAL DEMO</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Categorias">
+        <button class="nav-item active" data-tab="visual">
+          <span class="nav-icon">◉</span>
+          <span>Visual</span>
+        </button>
+        <button class="nav-item" data-tab="camera">
+          <span class="nav-icon">⌾</span>
+          <span>Câmera</span>
+        </button>
+        <button class="nav-item" data-tab="features">
+          <span class="nav-icon">✳</span>
+          <span>Recursos</span>
+        </button>
+        <button class="nav-item" data-tab="profile">
+          <span class="nav-icon">♙</span>
+          <span>Perfil</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙</span>
+          <span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="status-card">
+        <div class="status-dot"></div>
+        <div>
+          <span>STATUS</span>
+          <strong>DEMO ATIVA</strong>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CUSTOMIZATION PANEL</p>
+          <h1 id="page-title">Visual</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="reset-button" title="Redefinir">↻</button>
+          <button class="power-button" id="power-button" aria-pressed="true">
+            <span class="power-dot"></span>
+            <span id="power-label">ATIVO</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="tab-content active" id="visual">
+        <div class="grid">
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <p>INTERFACE</p>
+                <h2>Elementos visuais</h2>
+              </div>
+              <span class="badge">ON</span>
+            </div>
+            <div class="switch-row">
+              <div class="switch-copy">
+                <strong>HUD personalizado</strong>
+                <span>Alterar indicadores da interface</span>
+              </div>
+              <button class="switch is-on" aria-pressed="true"><span></span></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-copy">
+                <strong>Linhas decorativas</strong>
+                <span>Exibir contornos gráficos</span>
+              </div>
+              <button class="switch is-on" aria-pressed="true"><span></span></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-copy">
+                <strong>Modo compacto</strong>
+                <span>Reduzir o tamanho dos cards</span>
+              </div>
+              <button class="switch" aria-pressed="false"><span></span></button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-heading">
+              <div>
+                <p>APARÊNCIA</p>
+                <h2>Cor de destaque</h2>
+              </div>
+            </div>
+            <div class="colors" role="radiogroup" aria-label="Cores">
+              <button class="color active" data-color="#7c4dff" style="--swatch:#7c4dff" aria-label="Roxo"></button>
+              <button class="color" data-color="#00d5ff" style="--swatch:#00d5ff" aria-label="Ciano"></button>
+              <button class="color" data-color="#ff3f81" style="--swatch:#ff3f81" aria-label="Rosa"></button>
+              <button class="color" data-color="#ffb800" style="--swatch:#ffb800" aria-label="Amarelo"></button>
+              <button class="color" data-color="#43df83" style="--swatch:#43df83" aria-label="Verde"></button>
+            </div>
+            <div class="range-block">
+              <div class="range-label">
+                <span>Opacidade</span>
+                <strong id="opacity-value">82%</strong>
+              </div>
+              <input id="opacity-range" type="range" min="40" max="100" value="82">
+            </div>
+            <div class="range-block">
+              <div class="range-label">
+                <span>Brilho</span>
+                <strong id="brightness-value">68%</strong>
+              </div>
+              <input id="brightness-range" type="range" min="20" max="100" value="68">
+            </div>
+          </article>
+
+          <article class="card wide">
+            <div class="card-heading">
+              <div>
+                <p>PREVIEW</p>
+                <h2>Prévia em tempo real</h2>
+              </div>
+              <button class="small-button" id="animate-button">Animar</button>
+            </div>
+            <div class="preview">
+              <div class="preview-grid"></div>
+              <div class="target-ring ring-one"></div>
+              <div class="target-ring ring-two"></div>
+              <div class="preview-center">
+                <span>VISUAL</span>
+                <strong>H4X</strong>
+              </div>
+              <div class="preview-stat stat-one"><span>FPS</span><strong>120</strong></div>
+              <div class="preview-stat stat-two"><span>LAT</span><strong>16ms</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content" id="camera">
+        <div class="grid">
+          <article class="card wide">
+            <div class="card-heading">
+              <div><p>CÂMERA</p><h2>Configurações visuais</h2></div>
+            </div>
+            <div class="range-block">
+              <div class="range-label"><span>Campo de visão</span><strong id="fov-value">72°</strong></div>
+              <input id="fov-range" type="range" min="40" max="120" value="72">
+            </div>
+            <div class="range-block">
+              <div class="range-label"><span>Sensibilidade</span><strong id="sensitivity-value">45%</strong></div>
+              <input id="sensitivity-range" type="range" min="0" max="100" value="45">
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content" id="features">
+        <div class="grid feature-grid">
+          <article class="card">
+            <div class="card-heading">
+              <div><p>SIMULAÇÃO VISUAL</p><h2>Aimbot · demonstração</h2></div>
+              <span class="badge demo-badge">DEMO</span>
+            </div>
+            <div class="range-block feature-range">
+              <div class="range-label"><span>Intensidade ilustrativa</span><strong id="aim-value">67%</strong></div>
+              <input id="aim-range" type="range" min="0" max="100" value="67">
+            </div>
+            <div class="switch-row feature-switch">
+              <div class="switch-copy"><strong>Mostrar indicador</strong><span>Elemento decorativo na prévia</span></div>
+              <button class="switch is-on" aria-label="Mostrar indicador" aria-pressed="true"><span></span></button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-heading">
+              <div><p>SIMULAÇÃO VISUAL</p><h2>No recoil · demonstração</h2></div>
+              <span class="badge demo-badge">DEMO</span>
+            </div>
+            <div class="switch-row feature-switch">
+              <div class="switch-copy"><strong>Exibir estado ilustrativo</strong><span>Não altera comportamento do jogo</span></div>
+              <button class="switch" aria-label="Exibir estado ilustrativo" aria-pressed="false"><span></span></button>
+            </div>
+            <div class="feature-note">
+              <span class="note-icon">i</span>
+              <span>Controles cenográficos: não se conectam a jogos nem modificam partidas.</span>
+            </div>
+          </article>
+          <article class="card wide feature-footer">
+            <div class="feature-mark">✦</div>
+            <div><p>PAINEL DE INTERFACE</p><strong>Personalize a aparência da demonstração</strong></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content" id="profile">
+        <div class="grid">
+          <article class="card wide profile-card">
+            <div class="avatar">FF</div>
+            <div>
+              <p>USUÁRIO</p>
+              <h2>Modo demonstração</h2>
+              <span>Esta interface não altera nenhum jogo.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content" id="settings">
+        <div class="grid">
+          <article class="card wide">
+            <div class="card-heading"><div><p>SISTEMA</p><h2>Ajustes gerais</h2></div></div>
+            <div class="switch-row">
+              <div class="switch-copy"><strong>Salvar preferências</strong><span>Guardar configurações neste navegador</span></div>
+              <button class="switch is-on" aria-pressed="true"><span></span></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-copy"><strong>Notificações visuais</strong><span>Exibir avisos do painel</span></div>
+              <button class="switch" aria-pressed="false"><span></span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="key-screen" id="key-screen" aria-labelledby="key-title">
+    <div class="key-card">
+      <div class="key-emblem">J7</div>
+      <p class="key-kicker">FF XIT <span>•</span> INTERFACE DEMO</p>
+      <h1 id="key-title">Acesso ao painel</h1>
+      <p class="key-description">Digite a chave de demonstração para continuar.</p>
+      <form id="key-form">
+        <label for="key-input">KEY</label>
+        <div class="key-input-wrap">
+          <span class="key-icon">⌑</span>
+          <input id="key-input" name="key" type="text" value="J7" autocomplete="off" spellcheck="false" aria-describedby="key-error">
+          <span class="key-ready">●</span>
+        </div>
+        <p class="key-error" id="key-error" aria-live="polite"></p>
+        <button class="enter-button" type="submit">ENTRAR <span>↗</span></button>
+      </form>
+      <div class="demo-disclaimer"><span>i</span> Demonstração visual independente — não conectada a jogos.</div>
+    </div>
+    <div class="key-footer">FF XIT J7 <span>·</span> VISUAL DEMO</div>
+  </section>
+
+  <button class="launcher-bubble" id="launcher-bubble" type="button" aria-label="Abrir painel FF XIT J7" hidden>
+    <span>J7</span>
+    <i></i>
+  </button>
+
+  <section class="xit-window" id="xit-window" aria-label="Painel FF XIT J7" hidden>
+    <header class="xit-header">
+      <div class="xit-brand">
+        <div class="xit-mark">J7</div>
+        <div><strong>FF XIT <span>J7</span></strong><small>VISUAL CONTROL PANEL</small></div>
+      </div>
+      <div class="xit-header-status"><i></i> DEMO</div>
+      <button class="xit-close" id="xit-close" type="button" aria-label="Fechar painel">×</button>
+    </header>
+    <div class="xit-disclaimer"><span>DEMO UI</span> Controles cenográficos; não afetam jogos ou partidas.</div>
+    <div class="xit-body">
+      <aside class="xit-sidebar">
+        <p class="xit-section-label">CATEGORIAS</p>
+        <button class="xit-nav active" data-xit-tab="aim"><span>⌖</span> MIRA <b>01</b></button>
+        <button class="xit-nav" data-xit-tab="visuals"><span>◉</span> VISUAL <b>02</b></button>
+        <button class="xit-nav" data-xit-tab="movement"><span>⌁</span> MOVIMENTO <b>03</b></button>
+        <button class="xit-nav" data-xit-tab="packs"><span>✦</span> PACKS <b>04</b></button>
+        <div class="xit-user"><div class="xit-user-avatar">J7</div><div><strong>J7</strong><small>LOCAL DEMO</small></div><i></i></div>
+      </aside>
+      <div class="xit-main">
+        <div class="xit-title-row">
+          <div><p class="xit-section-label">CONFIGURAÇÃO</p><h2 id="xit-title">Assistência de mira</h2></div>
+          <span class="xit-status"><i></i> INTERFACE ATIVA</span>
+        </div>
+
+        <div class="xit-tab active" id="xit-aim">
+          <article class="xit-card">
+            <div class="xit-card-title"><div><span class="xit-card-icon">⌖</span><strong>Aimbot</strong></div><span class="demo-tag">SIMULAÇÃO</span></div>
+            <div class="xit-option"><div><strong>Aimlock</strong><small>Alternância visual de demonstração</small></div><button class="xit-toggle" type="button" aria-label="Aimlock" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option xit-slider-option"><div><strong>AimFOV <b id="xit-fov-value">67%</b></strong><small>Indicador gráfico do campo de visão</small></div><input id="xit-fov" type="range" min="0" max="100" value="67"></div>
+            <div class="xit-option"><div><strong>AimSilent</strong><small>Somente estado visual</small></div><button class="xit-toggle" type="button" aria-label="AimSilent" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>HS · Headshot</strong><small>Rótulo de demonstração</small></div><button class="xit-toggle" type="button" aria-label="HS Headshot" aria-pressed="false"><i></i></button></div>
+          </article>
+        </div>
+
+        <div class="xit-tab" id="xit-visuals">
+          <article class="xit-card">
+            <div class="xit-card-title"><div><span class="xit-card-icon">◉</span><strong>ESP · elementos visuais</strong></div><span class="demo-tag">SIMULAÇÃO</span></div>
+            <div class="xit-option"><div><strong>Box / Line</strong><small>Caixas e linhas decorativas</small></div><button class="xit-toggle" type="button" aria-label="Box e Line" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Nome / Distância / HP</strong><small>Rótulos estáticos de interface</small></div><button class="xit-toggle" type="button" aria-label="Nome, distância e HP" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Loot ESP</strong><small>Indicadores cenográficos</small></div><button class="xit-toggle" type="button" aria-label="Loot ESP" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Wallhack / Chams</strong><small>Amostra de tema, sem renderização de jogo</small></div><button class="xit-toggle" type="button" aria-label="Wallhack e Chams" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Antena / Chams de cabeça</strong><small>Marcadores decorativos na interface</small></div><button class="xit-toggle" type="button" aria-label="Antena e Chams de cabeça" aria-pressed="false"><i></i></button></div>
+          </article>
+        </div>
+
+        <div class="xit-tab" id="xit-movement">
+          <article class="xit-card">
+            <div class="xit-card-title"><div><span class="xit-card-icon">⌁</span><strong>Outras opções</strong></div><span class="demo-tag">SIMULAÇÃO</span></div>
+            <div class="xit-option"><div><strong>No Recoil / No Spread</strong><small>Controles de aparência, sem efeito em jogo</small></div><button class="xit-toggle" type="button" aria-label="No Recoil e No Spread" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Speed Hack</strong><small>Alternância demonstrativa</small></div><button class="xit-toggle" type="button" aria-label="Speed Hack" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Telekill / Teleport</strong><small>Sem teletransporte ou interação com jogo</small></div><button class="xit-toggle" type="button" aria-label="Telekill e Teleport" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Ghost Hack</strong><small>Estado visual fictício</small></div><button class="xit-toggle" type="button" aria-label="Ghost Hack" aria-pressed="false"><i></i></button></div>
+            <div class="xit-option"><div><strong>Medkit correndo</strong><small>Rótulo ilustrativo</small></div><button class="xit-toggle" type="button" aria-label="Medkit correndo" aria-pressed="false"><i></i></button></div>
+          </article>
+        </div>
+        <div class="xit-tab" id="xit-packs">
+          <div class="pack-intro">
+            <div><p class="xit-section-label">J7 SENSITIVITY SERIES</p><h3>Escolha seu pack</h3></div>
+            <span class="pack-scale">ANDROID · IPHONE · SENHA J7</span>
+          </div>
+          <div class="pack-grid">
+            <article class="sensitivity-pack">
+              <div class="pack-level-icon high">↑</div>
+              <div class="pack-title"><span>PACK 01</span><h3>Alta</h3></div>
+              <p>Perfis rápidos para resposta mais direta.</p>
+              <div class="pack-includes"><span>ANDROID <b>2 com DPI · 2 sem DPI</b></span><span>IPHONE <b>4 tamanhos de botão</b></span></div>
+              <a class="pack-download" href="downloads/sensibilidade-alta-j7.zip" download><span>↓</span> BAIXAR ZIP</a>
+            </article>
+            <article class="sensitivity-pack">
+              <div class="pack-level-icon medium">↗</div>
+              <div class="pack-title"><span>PACK 02</span><h3>Média</h3></div>
+              <p>Equilíbrio entre controle e velocidade.</p>
+              <div class="pack-includes"><span>ANDROID <b>2 com DPI · 2 sem DPI</b></span><span>IPHONE <b>4 tamanhos de botão</b></span></div>
+              <a class="pack-download" href="downloads/sensibilidade-media-j7.zip" download><span>↓</span> BAIXAR ZIP</a>
+            </article>
+            <article class="sensitivity-pack">
+              <div class="pack-level-icon low">↓</div>
+              <div class="pack-title"><span>PACK 03</span><h3>Baixa</h3></div>
+              <p>Resposta gradual para maior precisão.</p>
+              <div class="pack-includes"><span>ANDROID <b>2 com DPI · 2 sem DPI</b></span><span>IPHONE <b>4 tamanhos de botão</b></span></div>
+              <a class="pack-download" href="downloads/sensibilidade-baixa-j7.zip" download><span>↓</span> BAIXAR ZIP</a>
+            </article>
+          </div>
+          <div class="pack-note"><span>i</span><p>Os ZIPs usam a senha <strong>J7</strong>. Android: perfis com seu DPI e sem alterar DPI. iPhone: não existe DPI equivalente — o ZIP varia sensibilidade e botão. Este gerador cria recomendações iniciais distintas por dispositivo; a sensibilidade final deve ser testada manualmente.</p></div>
+        </div>
+        <footer class="xit-footer"><span>FF XIT J7</span><span>PACKS DE SENSIBILIDADE <i>•</i> AJUSTE MANUAL</span></footer>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Configuração atualizada</div>
+  <script src="script.js"></script>
+</body>
+</html>
