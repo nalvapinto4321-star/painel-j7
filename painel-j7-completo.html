@@ -545,19 +545,14 @@ input[type="range"]::-webkit-slider-thumb {
 .key-emblem {
   width: 64px;
   height: 64px;
-  display: grid;
-  place-items: center;
+  display: block;
   margin: 0 auto 20px;
   border: 1px solid rgba(160,129,255,.55);
   border-radius: 20px;
-  color: #fff;
-  font-size: 21px;
-  font-style: italic;
-  font-weight: 950;
-  letter-spacing: -1px;
-  background: linear-gradient(145deg, #9d68ff, #5025bc);
+  object-fit: cover;
+  background: #140c25;
   box-shadow: 0 8px 34px rgba(124,77,255,.35), inset 0 1px rgba(255,255,255,.4);
-  transform: rotate(-5deg);
+  transform: rotate(-3deg);
 }
 .key-kicker { margin: 0 0 10px; color: #a68aff; font-size: 9px; font-weight: 900; letter-spacing: 2.4px; }
 .key-kicker span { padding: 0 4px; color: #575468; }
@@ -1020,7 +1015,7 @@ input[type="range"]::-webkit-slider-thumb {
 
   <section class="key-screen" id="key-screen" aria-labelledby="key-title">
     <div class="key-card">
-      <div class="key-emblem">J7</div>
+      <img class="key-emblem" src="j7-cover.jpg" alt="J7">
       <p class="key-kicker">FF XIT <span>•</span> INTERFACE DEMO</p>
       <h1 id="key-title">Acesso ao painel</h1>
       <p class="key-description">Digite a chave de demonstração para continuar.</p>
